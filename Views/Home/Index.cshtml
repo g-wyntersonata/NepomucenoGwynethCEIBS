@@ -1,8 +1,28 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Dashboard";
+    var cards = new[]
+    {
+        (Title: "Categories", Controller: "Categories", Count: ViewData["Categories"], Color: "primary"),
+        (Title: "Equipment", Controller: "Equipments", Count: ViewData["Equipments"], Color: "success"),
+        (Title: "Borrowers", Controller: "Borrowers", Count: ViewData["Borrowers"], Color: "info"),
+        (Title: "Currently Borrowed", Controller: "BorrowRecords", Count: ViewData["Borrowed"], Color: "warning")
+    };
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<h1 class="h3 mb-1">Campus Equipment Inventory &amp; Borrowing System</h1>
+<p class="text-muted">Manage laboratory equipment, borrowers and borrow records.</p>
+
+<div class="row g-3">
+    @foreach (var card in cards)
+    {
+        <div class="col-md-6 col-lg-3">
+            <div class="card shadow-sm border-@card.Color h-100">
+                <div class="card-body">
+                    <div class="text-muted">@card.Title</div>
+                    <div class="display-5">@card.Count</div>
+                    <a asp-controller="@card.Controller" asp-action="Index" class="stretched-link">View</a>
+                </div>
+            </div>
+        </div>
+    }
 </div>
