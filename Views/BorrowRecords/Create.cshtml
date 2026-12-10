@@ -1,0 +1,25 @@
+@model BorrowRecord
+
+@{
+    ViewData["Title"] = "Borrow Equipment";
+}
+
+<div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h1 class="h5 mb-0">Borrow Equipment</h1>
+    </div>
+    <div class="card-body">
+        <partial name="_ModelErrors" />
+        <form asp-action="Create" method="post">
+            <partial name="_Form" />
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Borrow</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

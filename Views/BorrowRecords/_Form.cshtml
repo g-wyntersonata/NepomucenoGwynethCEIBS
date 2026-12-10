@@ -1,0 +1,28 @@
+@model BorrowRecord
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="BorrowerId" class="form-label"></label>
+        <select asp-for="BorrowerId" class="form-select" asp-items="@(ViewData["Borrowers"] as SelectList)">
+            <option value="">Select a borrower</option>
+        </select>
+        <span asp-validation-for="BorrowerId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="EquipmentId" class="form-label"></label>
+        <select asp-for="EquipmentId" class="form-select" asp-items="@(ViewData["Equipments"] as SelectList)">
+            <option value="">Select an equipment item</option>
+        </select>
+        <span asp-validation-for="EquipmentId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Quantity" class="form-label"></label>
+        <input asp-for="Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="BorrowDate" class="form-label"></label>
+        <input asp-for="BorrowDate" class="form-control" />
+        <span asp-validation-for="BorrowDate" class="text-danger small"></span>
+    </div>
+</div>

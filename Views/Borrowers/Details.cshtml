@@ -1,0 +1,36 @@
+@model Borrower
+
+@{
+    ViewData["Title"] = "Borrower Details";
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h1 class="h5 mb-0">Borrower Details</h1>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Full Name</dt>
+            <dd class="col-sm-9">@Model.FullName</dd>
+            <dt class="col-sm-3">ID Number</dt>
+            <dd class="col-sm-9">@Model.IdNumber</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">Borrowing history</div>
+    <ul class="list-group list-group-flush">
+        @if (!Model.BorrowRecords.Any())
+        {
+            <li class="list-group-item text-muted">No borrowed items yet.</li>
+        }
+        @foreach (var item in Model.BorrowRecords)
+        {
+            <li class="list-group-item">@item.Equipment?.ItemName x @item.Quantity on @item.BorrowDate.ToString("MMM d, yyyy") (@(item.IsReturned ? "returned" : "not yet returned"))</li>
+        }
+    </ul>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
